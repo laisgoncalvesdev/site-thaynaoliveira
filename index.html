@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thayná Oliveira | Estética e Bem Estar</title>
+  <meta name="description" content="Especialista em Cosmética e Corneobiologia em Osasco-SP. Tratamentos personalizados para a saúde da sua pele.">
+  <link rel="icon" href="assets/MU-Logo.png" type="image/png">
+  <link rel="alternate" hreflang="pt-BR" href="">
+  <link rel="alternate" hreflang="en" href="">
+  <link rel="alternate" hreflang="es" href="">
+
+  <script>
+    (function(){
+      var t=localStorage.getItem('theme');
+      var s=window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';
+      document.documentElement.setAttribute('data-theme',t||s);
+      var l=localStorage.getItem('lang')||'pt';
+      document.documentElement.lang=l==='pt'?'pt-BR':l;
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <style>
+    /*
+      PALETA DO PROJETO — Thayná Oliveira
+      Gerada em: 2026-06-23
+
+      MODO CLARO
+      --cor-fundo:          #F2F2F2  (origem: design system)
+      --cor-fundo-sec:      #FFFFFF  (origem: design system)
+      --cor-texto:          #333333  (origem: design system)
+      --cor-texto-sec:      #6B6B6B  (origem: design system)
+      --cor-primaria:       #BF5E78  (origem: design system)
+      --cor-primaria-hover: #A65168  (origem: design system)
+      --cor-secundaria:     #BF939F  (origem: design system)
+
+      MODO ESCURO
+      --cor-fundo:          #1A1218  (origem: inferida — derivada da primária #BF5E78, desaturada)
+      --cor-fundo-sec:      #261C22  (origem: inferida — 7% mais clara que fundo escuro)
+      --cor-texto:          #F0ECE8  (origem: inferida — quase-branco quente)
+      --cor-texto-sec:      #A09496  (origem: inferida — cinza claro com tom rosa)
+      --cor-primaria:       #D4738D  (origem: inferida — 12% mais clara que #BF5E78)
+      --cor-primaria-hover: #E0879F  (origem: inferida — 10% mais clara que primária escura)
+      --cor-secundaria:     #D4A8B3  (origem: inferida — versão mais clara de #BF939F)
+
+      CONTRASTE VERIFICADO: texto/fundo claro 10.5:1 OK / texto/fundo escuro 14:1 OK
+    */
+
+    [data-theme="light"] {
+      --cor-fundo: #F2F2F2;
+      --cor-fundo-sec: #FFFFFF;
+      --cor-texto: #333333;
+      --cor-texto-sec: #6B6B6B;
+      --cor-primaria: #BF5E78;
+      --cor-primaria-hover: #A65168;
+      --cor-secundaria: #BF939F;
+      --cor-borda: rgba(166,81,104,0.10);
+      --cor-sombra: rgba(0,0,0,0.05);
+      --cor-sombra-btn: rgba(166,81,104,0.20);
+      --cor-input-border: #E4D7DA;
+      --cor-hero-gradient: rgba(191,147,159,0.12);
+    }
+
+    [data-theme="dark"] {
+      --cor-fundo: #1A1218;
+      --cor-fundo-sec: #261C22;
+      --cor-texto: #F0ECE8;
+      --cor-texto-sec: #A09496;
+      --cor-primaria: #D4738D;
+      --cor-primaria-hover: #E0879F;
+      --cor-secundaria: #D4A8B3;
+      --cor-borda: rgba(255,255,255,0.10);
+      --cor-sombra: rgba(0,0,0,0.35);
+      --cor-sombra-btn: rgba(212,115,141,0.25);
+      --cor-input-border: rgba(255,255,255,0.15);
+      --cor-hero-gradient: rgba(212,115,141,0.08);
+    }
+
+    *, *::before, *::after {
+      margin: 0; padding: 0; box-sizing: border-box;
+      transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      font-size: 18px;
+      line-height: 1.7;
+      color: var(--cor-texto);
+      background: var(--cor-fundo);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 { font-family: 'Playfair Display', serif; color: var(--cor-texto); line-height: 1.2; }
+    img { max-width: 100%; height: auto; display: block; }
+    a { text-decoration: none; color: inherit; }
+    button { font-family: 'Inter', sans-serif; cursor: pointer; border: none; background: none; }
+    ul { list-style: none; }
+
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 80px; }
+
+    /* Buttons */
+    .btn-primary {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      background: var(--cor-primaria); color: #fff;
+      border-radius: 999px; padding: 16px 32px;
+      font-size: 16px; font-weight: 600; line-height: 1.2;
+      box-shadow: 0 10px 30px var(--cor-sombra-btn);
+      min-height: 44px; min-width: 44px;
+      transition: all 0.3s ease;
+    }
+    .btn-primary:hover { background: var(--cor-primaria-hover); transform: scale(1.02); }
+
+    .btn-secondary {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      background: transparent; color: var(--cor-primaria);
+      border: 1.5px solid var(--cor-primaria);
+      border-radius: 999px; padding: 16px 32px;
+      font-size: 16px; font-weight: 600; line-height: 1.2;
+      min-height: 44px; min-width: 44px;
+      transition: all 0.3s ease;
+    }
+    .btn-secondary:hover { background: var(--cor-primaria); color: #fff; }
+
+    /* Animations */
+    .fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s ease; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    /* Section */
+    .section { padding: 120px 0; }
+    .section--alt { background: var(--cor-fundo-sec); }
+    .section__subtitle {
+      font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 500;
+      color: var(--cor-primaria); text-transform: uppercase; letter-spacing: 0.1em;
+      margin-bottom: 12px;
+    }
+    .section__title { font-size: 48px; font-weight: 700; margin-bottom: 48px; }
+
+    /* Header */
+    .header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      padding: 16px 0;
+      background: transparent;
+      transition: all 0.3s ease;
+    }
+    .header.scrolled {
+      background: var(--cor-fundo); box-shadow: 0 2px 20px var(--cor-sombra);
+      padding: 12px 0;
+    }
+    .header__inner {
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .header__logo { flex-shrink: 0; }
+    .header__logo img { height: 48px; width: auto; }
+    .header__nav { display: flex; gap: 24px; align-items: center; }
+    .header__nav a {
+      font-size: 14px; font-weight: 500; color: var(--cor-texto-sec);
+      transition: color 0.3s ease; letter-spacing: 0.02em;
+    }
+    .header__nav a:hover { color: var(--cor-primaria); }
+    .header__controls { display: flex; align-items: center; gap: 12px; }
+    .header__menu-btn {
+      display: none; width: 44px; height: 44px;
+      align-items: center; justify-content: center;
+      color: var(--cor-texto); font-size: 24px;
+    }
+
+    /* Mobile Menu */
+    .mobile-menu {
+      display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+      background: var(--cor-fundo); z-index: 999;
+      flex-direction: column; align-items: center; justify-content: center; gap: 32px;
+      opacity: 0; pointer-events: none; transition: opacity 0.3s ease;
+    }
+    .mobile-menu.open { display: flex; opacity: 1; pointer-events: all; }
+    .mobile-menu a {
+      font-size: 20px; font-weight: 500; color: var(--cor-texto);
+      padding: 12px 24px;
+    }
+    .mobile-menu__close {
+      position: absolute; top: 20px; right: 20px;
+      width: 44px; height: 44px; font-size: 28px;
+      color: var(--cor-texto); display: flex; align-items: center; justify-content: center;
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 100vh; display: flex; align-items: center;
+      padding-top: 100px;
+      position: relative; overflow: hidden;
+    }
+    .hero__bg-img {
+      position: absolute; inset: 0;
+      background-image: url('assets/MU-consultorio.png');
+      background-size: cover; background-position: center;
+      opacity: 0.13; z-index: 0; pointer-events: none;
+    }
+    [data-theme="dark"] .hero__bg-img { opacity: 0.08; }
+    .hero__content { position: relative; z-index: 1; max-width: 680px; }
+    .hero__badge {
+      display: inline-block; padding: 8px 20px;
+      background: rgba(191,94,120,0.08); border: 1px solid var(--cor-borda);
+      border-radius: 999px; font-size: 13px; font-weight: 500;
+      color: var(--cor-primaria); margin-bottom: 24px; letter-spacing: 0.03em;
+    }
+    .hero__title { font-size: 64px; font-weight: 700; line-height: 1.1; margin-bottom: 24px; }
+    .hero__subtitle { font-size: 18px; color: var(--cor-texto-sec); margin-bottom: 36px; line-height: 1.7; }
+    .hero__ctas { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
+    .hero__location {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 14px; color: var(--cor-texto-sec);
+    }
+
+    /* Sobre */
+    .sobre__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+    .sobre__image {
+      border-radius: 24px; overflow: hidden;
+      box-shadow: 0 10px 40px var(--cor-sombra);
+    }
+    .sobre__image img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 3/4; }
+    .sobre__text p { margin-bottom: 20px; color: var(--cor-texto-sec); }
+    .sobre__text p:first-of-type { color: var(--cor-texto); }
+
+    /* Serviços */
+    .servicos__grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .servico-card {
+      background: var(--cor-fundo-sec); border: 1px solid var(--cor-borda);
+      border-radius: 24px; padding: 32px;
+      box-shadow: 0 10px 40px var(--cor-sombra);
+      transition: all 0.3s ease;
+    }
+    .servico-card:hover { transform: translateY(-4px); box-shadow: 0 20px 50px var(--cor-sombra); }
+    .servico-card__icon {
+      width: 56px; height: 56px; border-radius: 16px;
+      background: rgba(191,94,120,0.08);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 20px; color: var(--cor-primaria);
+    }
+    .servico-card__icon svg { width: 28px; height: 28px; }
+    .servico-card__title { font-size: 22px; font-weight: 600; margin-bottom: 12px; font-family: 'Playfair Display', serif; }
+    .servico-card__text { font-size: 16px; color: var(--cor-texto-sec); margin-bottom: 24px; line-height: 1.6; }
+    .servico-card__cta {
+      font-size: 14px; font-weight: 600; color: var(--cor-primaria);
+      display: inline-flex; align-items: center; gap: 6px;
+      transition: gap 0.3s ease;
+    }
+    .servico-card__cta:hover { gap: 10px; }
+
+    /* Diferenciais */
+    .diferenciais__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+    .diferencial {
+      text-align: center; padding: 40px 24px;
+      background: var(--cor-fundo-sec); border: 1px solid var(--cor-borda);
+      border-radius: 24px; box-shadow: 0 10px 40px var(--cor-sombra);
+    }
+    .diferencial__icon {
+      width: 64px; height: 64px; border-radius: 50%;
+      background: rgba(191,94,120,0.08);
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 20px; color: var(--cor-primaria);
+    }
+    .diferencial__icon svg { width: 28px; height: 28px; }
+    .diferencial__title { font-size: 20px; font-weight: 600; margin-bottom: 12px; font-family: 'Playfair Display', serif; }
+    .diferencial__text { font-size: 15px; color: var(--cor-texto-sec); line-height: 1.6; }
+
+    /* Depoimentos */
+    .depoimentos__carousel { max-width: 700px; margin: 0 auto; text-align: center; position: relative; min-height: 250px; }
+    .depoimento {
+      position: absolute; top: 0; left: 0; right: 0;
+      opacity: 0; transform: translateX(30px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+      pointer-events: none;
+    }
+    .depoimento.active { opacity: 1; transform: translateX(0); pointer-events: all; position: relative; }
+    .depoimento__quote {
+      font-size: 44px; color: var(--cor-primaria); opacity: 0.3;
+      font-family: 'Playfair Display', serif; line-height: 1; margin-bottom: 8px;
+    }
+    .depoimento__text {
+      font-size: 18px; line-height: 1.8; color: var(--cor-texto-sec);
+      font-style: italic; margin-bottom: 20px;
+    }
+    .depoimento__autor { font-size: 14px; font-weight: 600; color: var(--cor-primaria); }
+    .depoimento__nota { font-size: 12px; color: var(--cor-texto-sec); margin-top: 4px; font-style: italic; }
+    .depoimentos__dots { display: flex; justify-content: center; gap: 10px; margin-top: 32px; }
+    .depoimentos__dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: var(--cor-borda); border: none; cursor: pointer;
+      transition: all 0.3s ease; min-width: 10px; min-height: 10px;
+      padding: 0;
+    }
+    .depoimentos__dot.active { background: var(--cor-primaria); transform: scale(1.3); }
+
+    /* FAQ */
+    .faq__list { max-width: 800px; margin: 0 auto; }
+    .faq__item {
+      border-bottom: 1px solid var(--cor-borda); overflow: hidden;
+    }
+    .faq__question {
+      width: 100%; padding: 24px 0; display: flex; justify-content: space-between;
+      align-items: center; font-size: 18px; font-weight: 500;
+      color: var(--cor-texto); text-align: left; min-height: 44px;
+      background: none; border: none; cursor: pointer;
+      font-family: 'Inter', sans-serif;
+    }
+    .faq__question:hover { color: var(--cor-primaria); }
+    .faq__icon {
+      font-size: 20px; transition: transform 0.3s ease;
+      color: var(--cor-primaria); flex-shrink: 0; margin-left: 16px;
+    }
+    .faq__icon.open { transform: rotate(45deg); }
+    .faq__answer {
+      max-height: 0; overflow: hidden; transition: max-height 0.4s ease, padding 0.4s ease;
+    }
+    .faq__answer.open { max-height: 300px; padding-bottom: 24px; }
+    .faq__answer p { font-size: 16px; color: var(--cor-texto-sec); line-height: 1.7; }
+
+    /* Localização */
+    .localizacao__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+    .localizacao__map {
+      border-radius: 24px; overflow: hidden; box-shadow: 0 10px 40px var(--cor-sombra);
+      border: 1px solid var(--cor-borda);
+    }
+    .localizacao__map iframe { width: 100%; height: 400px; border: 0; display: block; }
+    .localizacao__info h3 { font-size: 22px; margin-bottom: 16px; }
+    .localizacao__endereco { margin-bottom: 32px; }
+    .localizacao__endereco p { font-size: 16px; color: var(--cor-texto-sec); line-height: 1.8; }
+    .localizacao__horarios { margin-bottom: 32px; }
+    .localizacao__horarios h4 {
+      font-size: 16px; font-weight: 600; margin-bottom: 16px;
+      font-family: 'Inter', sans-serif; color: var(--cor-texto);
+    }
+    .localizacao__horario-item {
+      display: flex; justify-content: space-between; padding: 8px 0;
+      border-bottom: 1px solid var(--cor-borda); font-size: 15px;
+    }
+    .localizacao__horario-dia { color: var(--cor-texto); font-weight: 500; }
+    .localizacao__horario-hora { color: var(--cor-texto-sec); }
+    .localizacao__horario-item.fechado .localizacao__horario-hora { color: var(--cor-primaria); }
+
+    /* Quiz (Contato) */
+    .quiz__container { max-width: 620px; margin: 0 auto; }
+    .quiz__card {
+      background: var(--cor-fundo-sec); border: 1px solid var(--cor-borda);
+      border-radius: 24px; padding: 48px;
+      box-shadow: 0 10px 40px var(--cor-sombra);
+    }
+    .quiz__progress { display: flex; gap: 8px; margin-bottom: 36px; }
+    .quiz__progress-bar {
+      height: 4px; flex: 1; border-radius: 999px;
+      background: var(--cor-borda);
+      transition: background 0.4s ease;
+    }
+    .quiz__progress-bar.active { background: var(--cor-primaria); }
+    .quiz__question {
+      font-size: 22px; font-weight: 700; margin-bottom: 28px;
+      font-family: 'Playfair Display', serif; color: var(--cor-texto); line-height: 1.3;
+    }
+    .quiz__options { display: flex; flex-direction: column; gap: 12px; }
+    .quiz__option {
+      padding: 16px 20px; border-radius: 16px;
+      border: 1.5px solid var(--cor-borda);
+      background: var(--cor-fundo); color: var(--cor-texto);
+      font-size: 16px; font-family: 'Inter', sans-serif;
+      text-align: left; cursor: pointer; min-height: 44px;
+      transition: all 0.2s ease;
+    }
+    .quiz__option:hover { border-color: var(--cor-primaria); background: rgba(191,94,120,0.04); }
+    .quiz__option.selected {
+      border-color: var(--cor-primaria); background: rgba(191,94,120,0.08);
+      color: var(--cor-primaria); font-weight: 500;
+    }
+    .quiz__final-title {
+      font-size: 28px; font-weight: 700;
+      font-family: 'Playfair Display', serif; margin-bottom: 8px;
+    }
+    .quiz__final-subtitle { color: var(--cor-texto-sec); margin-bottom: 28px; font-size: 16px; }
+    .quiz__form-group { margin-bottom: 16px; }
+    .quiz__form-group label {
+      display: block; font-size: 14px; font-weight: 500;
+      margin-bottom: 8px; color: var(--cor-texto);
+    }
+    .quiz__form-group input {
+      width: 100%; padding: 14px 18px;
+      border: 1px solid var(--cor-input-border); border-radius: 16px;
+      font-size: 16px; font-family: 'Inter', sans-serif;
+      background: var(--cor-fundo); color: var(--cor-texto);
+      transition: all 0.3s ease; outline: none; min-height: 44px;
+    }
+    .quiz__form-group input::placeholder { color: #8A8A8A; }
+    .quiz__form-group input:focus {
+      border-color: var(--cor-primaria);
+      box-shadow: 0 0 0 3px rgba(191,94,120,0.1);
+    }
+    .quiz__nav {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-top: 24px;
+    }
+    .quiz__step-count { font-size: 13px; color: var(--cor-texto-sec); }
+
+    /* Footer */
+    .footer {
+      background: var(--cor-fundo-sec); border-top: 1px solid var(--cor-borda);
+      padding: 60px 0 32px;
+    }
+    .footer__inner { display: grid; grid-template-columns: 1fr auto auto; gap: 48px; align-items: start; }
+    .footer__brand img { height: 40px; margin-bottom: 12px; }
+    .footer__brand p { font-size: 14px; color: var(--cor-texto-sec); }
+    .footer__links h4, .footer__social h4 {
+      font-size: 14px; font-weight: 600; margin-bottom: 16px;
+      font-family: 'Inter', sans-serif; text-transform: uppercase; letter-spacing: 0.08em;
+    }
+    .footer__links ul { display: flex; flex-direction: column; gap: 10px; }
+    .footer__links a { font-size: 14px; color: var(--cor-texto-sec); transition: color 0.3s; }
+    .footer__links a:hover { color: var(--cor-primaria); }
+    .footer__social a {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 14px; color: var(--cor-texto-sec); transition: color 0.3s;
+    }
+    .footer__social a:hover { color: var(--cor-primaria); }
+    .footer__bottom {
+      text-align: center; padding-top: 32px; margin-top: 48px;
+      border-top: 1px solid var(--cor-borda);
+      font-size: 13px; color: var(--cor-texto-sec);
+    }
+
+    /* WhatsApp Float */
+    .whatsapp-float {
+      position: fixed; bottom: 24px; right: 24px; z-index: 900;
+      width: 60px; height: 60px; border-radius: 50%;
+      background: #25D366; color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.35);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      font-size: 28px;
+    }
+    .whatsapp-float:hover { transform: scale(1.1); box-shadow: 0 6px 28px rgba(37,211,102,0.45); }
+
+    /* Dark mode image adjustments */
+    [data-theme="dark"] .sobre__image {
+      border: 1px solid var(--cor-borda); border-radius: 24px;
+    }
+
+    /* Responsive — Large desktop nav overflow */
+    @media (max-width: 1380px) {
+      .header .btn-primary.header__cta-desktop { display: none; }
+    }
+
+    /* Responsive — Tablet */
+    @media (max-width: 1024px) {
+      .container { padding: 0 40px; }
+      .section { padding: 80px 0; }
+      .section__title { font-size: 36px; }
+      .hero__title { font-size: 48px; }
+      .diferenciais__grid { grid-template-columns: repeat(2, 1fr); }
+      .footer__inner { grid-template-columns: 1fr; gap: 32px; }
+    }
+
+    /* Responsive — Mobile */
+    @media (max-width: 768px) {
+      body { font-size: 16px; }
+      .container { padding: 0 24px; }
+      .section { padding: 72px 0; }
+      .section__title { font-size: 32px; margin-bottom: 36px; }
+
+      .header__nav { display: none; }
+      .header__menu-btn { display: flex; }
+      .header .btn-primary.header__cta-desktop { display: none; }
+      .header__logo img { height: 36px; }
+
+      .hero { min-height: auto; padding: 140px 0 80px; }
+      .hero__title { font-size: 40px; }
+      .hero__ctas { flex-direction: column; }
+      .hero__ctas a { width: 100%; text-align: center; }
+
+      .sobre__grid { grid-template-columns: 1fr; gap: 40px; }
+      .servicos__grid { grid-template-columns: 1fr; }
+      .diferenciais__grid { grid-template-columns: 1fr; }
+      .localizacao__grid { grid-template-columns: 1fr; }
+      .quiz__card { padding: 32px 24px; }
+
+      .servico-card__title { font-size: 20px; }
+      .diferencial { padding: 32px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script id="app-source" type="text/babel-source">
+    /* ===== i18n ===== */
+    const i18n = {
+      pt: {
+        nav: { sobre:'Sobre', servicos:'Serviços', diferenciais:'Diferenciais', depoimentos:'Depoimentos', faq:'FAQ', localizacao:'Localização', contato:'Contato', cta:'Agendar Avaliação' },
+        hero: {
+          badge:'Especialista em Cosmética e Corneobiologia',
+          titulo:'Cuidados personalizados para uma pele saudável, equilibrada e radiante.',
+          subtitulo:'Tratamentos estéticos baseados na ciência da pele, com atendimento individualizado e foco no seu bem-estar.',
+          cta:'Agendar Avaliação', ctaSec:'Falar no WhatsApp',
+          local:'Osasco, SP | Torre Santorini'
+        },
+        sobre: {
+          sub:'Conheça a profissional', titulo:'Thayná Oliveira',
+          texto:[
+            'Especialista em Cosmética, Thayná atua com uma abordagem fundamentada na Corneobiologia, a ciência que estuda a camada mais externa da pele e seu papel essencial na saúde cutânea.',
+            'Seu trabalho é pautado pelo respeito à fisiologia natural da pele, oferecendo tratamentos personalizados que promovem equilíbrio, saúde e bem-estar. Cada protocolo é desenvolvido de forma individualizada, considerando as necessidades únicas de cada paciente.',
+            'Com foco em resultados reais e duradouros, Thayná combina conhecimento técnico aprofundado com um atendimento acolhedor e humanizado.'
+          ],
+          cta:'Conheça os serviços'
+        },
+        servicos: {
+          sub:'O que oferecemos', titulo:'Serviços Especializados',
+          itens:[
+            { nome:'Dermopurificação Sem Marcas', desc:'Limpeza de pele profunda e avançada, com técnicas que respeitam a integridade do tecido cutâneo, promovendo uma purificação eficaz sem deixar marcas ou vermelhidão prolongada.' },
+            { nome:'Tratamentos Faciais Personalizados', desc:'Protocolos desenvolvidos sob medida para cada tipo de pele, combinando ativos de alta performance com técnicas que respeitam a fisiologia cutânea.' },
+            { nome:'Avaliação da Saúde da Pele', desc:'Análise detalhada das condições da pele para identificar necessidades específicas e traçar o melhor plano de cuidados, com orientações personalizadas para a rotina diária.' },
+            { nome:'Protocolos de Corneobiologia', desc:'Tratamentos baseados na ciência da barreira cutânea, focados em restaurar e fortalecer a pele de dentro para fora, promovendo saúde e equilíbrio a longo prazo.' }
+          ],
+          cta:'Agendar'
+        },
+        diferenciais: {
+          sub:'Por que escolher a Thayná', titulo:'O que nos torna únicos',
+          itens:[
+            { nome:'Atendimento Individualizado', desc:'Cada paciente recebe atenção exclusiva. Os protocolos são desenvolvidos de forma personalizada, respeitando as particularidades e objetivos de cada pele.' },
+            { nome:'Especialização em Cosmética', desc:'Formação sólida e atualização constante em Cosmética, garantindo o uso das técnicas e ativos mais eficazes disponíveis no mercado.' },
+            { nome:'Abordagem Corneobiológica', desc:'Tratamentos fundamentados na ciência da barreira cutânea, priorizando a saúde da pele em vez de resultados superficiais e temporários.' },
+            { nome:'Protocolos Personalizados', desc:'Nenhum tratamento é igual ao outro. Cada protocolo é cuidadosamente elaborado para atender às necessidades e expectativas individuais.' }
+          ]
+        },
+        depoimentos: {
+          sub:'O que dizem nossos pacientes', titulo:'Experiências reais',
+          itens:[
+            { texto:'Minha pele nunca esteve tão saudável. A Thayná entendeu exatamente o que eu precisava e montou um tratamento perfeito para mim. Recomendo de olhos fechados.', autor:'Camila R.' },
+            { texto:'Fiz a dermopurificação e fiquei impressionada com o resultado. Sem marcas, sem vermelhidão. Saí de lá com a pele renovada e linda.', autor:'Fernanda S.' },
+            { texto:'O atendimento é maravilhoso. A Thayná explica cada etapa do tratamento e você sente que está em mãos de uma profissional que realmente entende de pele.', autor:'Juliana M.' }
+          ],
+          nota:''
+        },
+        faq: {
+          sub:'Dúvidas frequentes', titulo:'Perguntas e Respostas',
+          itens:[
+            { p:'Como funciona a primeira consulta?', r:'Na primeira consulta, é realizada uma avaliação completa da sua pele para entender suas necessidades, histórico e objetivos. A partir dessa análise, é traçado um plano de cuidados personalizado.' },
+            { p:'O que é Corneobiologia?', r:'Corneobiologia é a ciência que estuda a camada córnea — a parte mais externa da pele — e seu papel fundamental na proteção e saúde cutânea. Os tratamentos baseados nessa ciência respeitam a barreira natural da pele.' },
+            { p:'A dermopurificação deixa marcas no rosto?', r:'Não. A dermopurificação sem marcas utiliza técnicas que respeitam a integridade da pele, promovendo uma limpeza profunda sem vermelhidão prolongada ou marcas visíveis.' },
+            { p:'Os tratamentos são indicados para todos os tipos de pele?', r:'Sim. Cada protocolo é adaptado individualmente, considerando o tipo de pele, sensibilidade, necessidades específicas e objetivos de cada paciente.' },
+            { p:'Como faço para agendar uma avaliação?', r:'Você pode agendar diretamente pelo WhatsApp clicando no botão abaixo, ou entrar em contato por telefone. O atendimento é de terça a sábado.' }
+          ]
+        },
+        localizacao: {
+          sub:'Onde estamos', titulo:'Localização',
+          endereco:['Torre Santorini · Torre 2 Mykonos','Av. dos Autonomistas, 896','Vila Yara, Osasco/SP','CEP 06020-010'],
+          horTitulo:'Horários de atendimento',
+          horarios:[
+            { dia:'Terça-feira', hora:'09:30 às 18:30' },
+            { dia:'Quarta-feira', hora:'13:00 às 19:30' },
+            { dia:'Quinta-feira', hora:'09:30 às 18:00' },
+            { dia:'Sexta-feira', hora:'09:30 às 18:30' },
+            { dia:'Sábado', hora:'09:00 às 16:00' },
+            { dia:'Segunda e Domingo', hora:'Fechado' }
+          ],
+          cta:'Como Chegar'
+        },
+        contato: {
+          sub:'Fale conosco', titulo:'Entre em Contato',
+          quiz: {
+            step1: { q:'Qual é a sua principal preocupação com a pele?', opts:['Acne e poros dilatados','Oleosidade excessiva','Ressecamento e sensibilidade','Sinais de envelhecimento','Manchas e tom irregular'] },
+            step2: { q:'Você já realizou algum tratamento estético?', opts:['Sim, já fiz tratamentos','Não, será minha primeira vez'] },
+            step3: { q:'Como nos encontrou?', opts:['Instagram','Google','Indicação de amigo(a)','Outro'] },
+            final: { titulo:'Quase lá!', subtitulo:'Preencha seus dados para concluir', nome:'Seu nome', tel:'Seu WhatsApp (com DDD)', cta:'Enviar pelo WhatsApp' },
+            prev:'Voltar', de:'de',
+            msgIntro:'Olá! Respondi ao quiz do site da Thayná Oliveira:\n\n',
+            msgLabels:['Preocupação com a pele','Tratamentos anteriores','Como me encontrou']
+          }
+        },
+        footer: { direitos:'© 2026 Thayná Oliveira. Todos os direitos reservados.' },
+        whatsapp: { tooltip:'Fale conosco pelo WhatsApp', msg:'Olá, vim pelo site e gostaria de agendar uma consulta' }
+      },
+      en: {
+        nav: { sobre:'About', servicos:'Services', diferenciais:'Why Us', depoimentos:'Testimonials', faq:'FAQ', localizacao:'Location', contato:'Contact', cta:'Book an Assessment' },
+        hero: {
+          badge:'Specialist in Cosmetics and Corneobiology',
+          titulo:'Personalized care for healthy, balanced, and radiant skin.',
+          subtitulo:'Skin science-based aesthetic treatments with individualized care focused on your well-being.',
+          cta:'Book an Assessment', ctaSec:'Chat on WhatsApp',
+          local:'Osasco, SP | Torre Santorini'
+        },
+        sobre: {
+          sub:'Meet the professional', titulo:'Thayná Oliveira',
+          texto:[
+            'A specialist in Cosmetics, Thayná works with an approach grounded in Corneobiology, the science that studies the outermost layer of the skin and its essential role in skin health.',
+            'Her work is guided by respect for the skin\'s natural physiology, offering personalized treatments that promote balance, health, and well-being. Each protocol is individually developed, considering the unique needs of every patient.',
+            'Focused on real and lasting results, Thayná combines deep technical expertise with warm and humanized care.'
+          ],
+          cta:'Explore our services'
+        },
+        servicos: {
+          sub:'What we offer', titulo:'Specialized Services',
+          itens:[
+            { nome:'Mark-Free Dermopurification', desc:'Advanced deep skin cleansing using techniques that respect skin tissue integrity, delivering effective purification without leaving marks or prolonged redness.' },
+            { nome:'Personalized Facial Treatments', desc:'Tailor-made protocols for every skin type, combining high-performance active ingredients with techniques that respect skin physiology.' },
+            { nome:'Skin Health Assessment', desc:'A detailed analysis of your skin\'s condition to identify specific needs and create the best care plan, with personalized guidance for your daily routine.' },
+            { nome:'Corneobiology Protocols', desc:'Treatments based on skin barrier science, focused on restoring and strengthening the skin from the inside out, promoting long-term health and balance.' }
+          ],
+          cta:'Book now'
+        },
+        diferenciais: {
+          sub:'Why choose Thayná', titulo:'What makes us unique',
+          itens:[
+            { nome:'Individualized Care', desc:'Every patient receives dedicated attention. Protocols are personally developed, respecting each skin\'s unique characteristics and goals.' },
+            { nome:'Expertise in Cosmetics', desc:'Solid training and continuous education in Cosmetics, ensuring the use of the most effective techniques and active ingredients available.' },
+            { nome:'Corneobiology Approach', desc:'Treatments grounded in skin barrier science, prioritizing skin health over superficial and temporary results.' },
+            { nome:'Personalized Protocols', desc:'No two treatments are the same. Each protocol is carefully crafted to meet individual needs and expectations.' }
+          ]
+        },
+        depoimentos: {
+          sub:'What our patients say', titulo:'Real experiences',
+          itens:[
+            { texto:'Minha pele nunca esteve tão saudável. A Thayná entendeu exatamente o que eu precisava e montou um tratamento perfeito para mim. Recomendo de olhos fechados.', autor:'Camila R.' },
+            { texto:'Fiz a dermopurificação e fiquei impressionada com o resultado. Sem marcas, sem vermelhidão. Saí de lá com a pele renovada e linda.', autor:'Fernanda S.' },
+            { texto:'O atendimento é maravilhoso. A Thayná explica cada etapa do tratamento e você sente que está em mãos de uma profissional que realmente entende de pele.', autor:'Juliana M.' }
+          ],
+          nota:'(original testimonial in Portuguese)'
+        },
+        faq: {
+          sub:'Common questions', titulo:'Questions and Answers',
+          itens:[
+            { p:'How does the first appointment work?', r:'During the first appointment, a thorough skin assessment is performed to understand your needs, history, and goals. Based on this analysis, a personalized care plan is created.' },
+            { p:'What is Corneobiology?', r:'Corneobiology is the science that studies the stratum corneum — the outermost layer of the skin — and its fundamental role in skin protection and health. Treatments based on this science respect the skin\'s natural barrier.' },
+            { p:'Does dermopurification leave marks on the face?', r:'No. Mark-free dermopurification uses techniques that respect skin integrity, promoting deep cleansing without prolonged redness or visible marks.' },
+            { p:'Are the treatments suitable for all skin types?', r:'Yes. Each protocol is individually adapted, considering skin type, sensitivity, specific needs, and each patient\'s goals.' },
+            { p:'How do I book an assessment?', r:'You can book directly via WhatsApp by clicking the button below, or get in touch by phone. We are open Tuesday through Saturday.' }
+          ]
+        },
+        localizacao: {
+          sub:'Where to find us', titulo:'Location',
+          endereco:['Torre Santorini · Torre 2 Mykonos','Av. dos Autonomistas, 896','Vila Yara, Osasco/SP','CEP 06020-010'],
+          horTitulo:'Business hours',
+          horarios:[
+            { dia:'Tuesday', hora:'09:30 AM – 06:30 PM' },
+            { dia:'Wednesday', hora:'01:00 PM – 07:30 PM' },
+            { dia:'Thursday', hora:'09:30 AM – 06:00 PM' },
+            { dia:'Friday', hora:'09:30 AM – 06:30 PM' },
+            { dia:'Saturday', hora:'09:00 AM – 04:00 PM' },
+            { dia:'Monday & Sunday', hora:'Closed' }
+          ],
+          cta:'Get Directions'
+        },
+        contato: {
+          sub:'Get in touch', titulo:'Contact Us',
+          quiz: {
+            step1: { q:'What is your main skin concern?', opts:['Acne and enlarged pores','Excess oiliness','Dryness and sensitivity','Signs of aging','Dark spots and uneven tone'] },
+            step2: { q:'Have you had aesthetic treatments before?', opts:['Yes, I have had treatments','No, this will be my first time'] },
+            step3: { q:'How did you find us?', opts:['Instagram','Google','Friend referral','Other'] },
+            final: { titulo:'Almost there!', subtitulo:'Fill in your details to complete', nome:'Your name', tel:'Your WhatsApp (with area code)', cta:'Send via WhatsApp' },
+            prev:'Back', de:'of',
+            msgIntro:'Hello! I completed the quiz on your website:\n\n',
+            msgLabels:['Main skin concern','Previous treatments','How I found you']
+          }
+        },
+        footer: { direitos:'© 2026 Thayná Oliveira. All rights reserved.' },
+        whatsapp: { tooltip:'Chat with us on WhatsApp', msg:'Hello, I found you through your website and would like to schedule an appointment' }
+      },
+      es: {
+        nav: { sobre:'Sobre', servicos:'Servicios', diferenciais:'Diferenciales', depoimentos:'Testimonios', faq:'FAQ', localizacao:'Ubicación', contato:'Contacto', cta:'Agendar Evaluación' },
+        hero: {
+          badge:'Especialista en Cosmética y Corneobiología',
+          titulo:'Cuidados personalizados para una piel sana, equilibrada y radiante.',
+          subtitulo:'Tratamientos estéticos basados en la ciencia de la piel, con atención individualizada y enfoque en tu bienestar.',
+          cta:'Agendar Evaluación', ctaSec:'Hablar por WhatsApp',
+          local:'Osasco, SP | Torre Santorini'
+        },
+        sobre: {
+          sub:'Conoce a la profesional', titulo:'Thayná Oliveira',
+          texto:[
+            'Especialista en Cosmética, Thayná trabaja con un enfoque fundamentado en la Corneobiología, la ciencia que estudia la capa más externa de la piel y su papel esencial en la salud cutánea.',
+            'Su trabajo se basa en el respeto por la fisiología natural de la piel, ofreciendo tratamientos personalizados que promueven equilibrio, salud y bienestar. Cada protocolo se desarrolla de forma individualizada, considerando las necesidades únicas de cada paciente.',
+            'Con enfoque en resultados reales y duraderos, Thayná combina un conocimiento técnico profundo con una atención cálida y humanizada.'
+          ],
+          cta:'Conoce los servicios'
+        },
+        servicos: {
+          sub:'Lo que ofrecemos', titulo:'Servicios Especializados',
+          itens:[
+            { nome:'Dermopurificación Sin Marcas', desc:'Limpieza facial profunda y avanzada, con técnicas que respetan la integridad del tejido cutáneo, logrando una purificación eficaz sin dejar marcas ni enrojecimiento prolongado.' },
+            { nome:'Tratamientos Faciales Personalizados', desc:'Protocolos desarrollados a medida para cada tipo de piel, combinando activos de alto rendimiento con técnicas que respetan la fisiología cutánea.' },
+            { nome:'Evaluación de la Salud de la Piel', desc:'Análisis detallado de las condiciones de la piel para identificar necesidades específicas y trazar el mejor plan de cuidados, con orientaciones personalizadas para la rutina diaria.' },
+            { nome:'Protocolos de Corneobiología', desc:'Tratamientos basados en la ciencia de la barrera cutánea, enfocados en restaurar y fortalecer la piel desde adentro hacia afuera, promoviendo salud y equilibrio a largo plazo.' }
+          ],
+          cta:'Agendar'
+        },
+        diferenciais: {
+          sub:'Por qué elegir a Thayná', titulo:'Lo que nos hace únicos',
+          itens:[
+            { nome:'Atención Individualizada', desc:'Cada paciente recibe atención exclusiva. Los protocolos se desarrollan de forma personalizada, respetando las particularidades y objetivos de cada piel.' },
+            { nome:'Especialización en Cosmética', desc:'Formación sólida y actualización constante en Cosmética, garantizando el uso de las técnicas y activos más eficaces disponibles en el mercado.' },
+            { nome:'Enfoque Corneobiológico', desc:'Tratamientos fundamentados en la ciencia de la barrera cutánea, priorizando la salud de la piel por encima de resultados superficiales y temporales.' },
+            { nome:'Protocolos Personalizados', desc:'Ningún tratamiento es igual a otro. Cada protocolo se elabora cuidadosamente para atender las necesidades y expectativas individuales.' }
+          ]
+        },
+        depoimentos: {
+          sub:'Lo que dicen nuestros pacientes', titulo:'Experiencias reales',
+          itens:[
+            { texto:'Minha pele nunca esteve tão saudável. A Thayná entendeu exatamente o que eu precisava e montou um tratamento perfeito para mim. Recomendo de olhos fechados.', autor:'Camila R.' },
+            { texto:'Fiz a dermopurificação e fiquei impressionada com o resultado. Sem marcas, sem vermelhidão. Saí de lá com a pele renovada e linda.', autor:'Fernanda S.' },
+            { texto:'O atendimento é maravilhoso. A Thayná explica cada etapa do tratamento e você sente que está em mãos de uma profissional que realmente entende de pele.', autor:'Juliana M.' }
+          ],
+          nota:'(testimonio original en portugués)'
+        },
+        faq: {
+          sub:'Preguntas frecuentes', titulo:'Preguntas y Respuestas',
+          itens:[
+            { p:'¿Cómo funciona la primera consulta?', r:'En la primera consulta, se realiza una evaluación completa de tu piel para comprender tus necesidades, historial y objetivos. A partir de ese análisis, se traza un plan de cuidados personalizado.' },
+            { p:'¿Qué es la Corneobiología?', r:'La Corneobiología es la ciencia que estudia la capa córnea — la parte más externa de la piel — y su papel fundamental en la protección y salud cutánea. Los tratamientos basados en esta ciencia respetan la barrera natural de la piel.' },
+            { p:'¿La dermopurificación deja marcas en el rostro?', r:'No. La dermopurificación sin marcas utiliza técnicas que respetan la integridad de la piel, promoviendo una limpieza profunda sin enrojecimiento prolongado ni marcas visibles.' },
+            { p:'¿Los tratamientos son adecuados para todos los tipos de piel?', r:'Sí. Cada protocolo se adapta individualmente, considerando el tipo de piel, sensibilidad, necesidades específicas y objetivos de cada paciente.' },
+            { p:'¿Cómo agendo una evaluación?', r:'Puedes agendar directamente por WhatsApp haciendo clic en el botón de abajo, o comunicarte por teléfono. La atención es de martes a sábado.' }
+          ]
+        },
+        localizacao: {
+          sub:'Dónde estamos', titulo:'Ubicación',
+          endereco:['Torre Santorini · Torre 2 Mykonos','Av. dos Autonomistas, 896','Vila Yara, Osasco/SP','CEP 06020-010'],
+          horTitulo:'Horarios de atención',
+          horarios:[
+            { dia:'Martes', hora:'09:30 a 18:30' },
+            { dia:'Miércoles', hora:'13:00 a 19:30' },
+            { dia:'Jueves', hora:'09:30 a 18:00' },
+            { dia:'Viernes', hora:'09:30 a 18:30' },
+            { dia:'Sábado', hora:'09:00 a 16:00' },
+            { dia:'Lunes y Domingo', hora:'Cerrado' }
+          ],
+          cta:'Cómo Llegar'
+        },
+        contato: {
+          sub:'Contáctanos', titulo:'Ponte en Contacto',
+          quiz: {
+            step1: { q:'¿Cuál es tu principal preocupación de piel?', opts:['Acné y poros dilatados','Exceso de grasa','Resequedad y sensibilidad','Signos de envejecimiento','Manchas y tono irregular'] },
+            step2: { q:'¿Has realizado algún tratamiento estético antes?', opts:['Sí, ya he realizado tratamientos','No, será mi primera vez'] },
+            step3: { q:'¿Cómo nos encontraste?', opts:['Instagram','Google','Recomendación','Otro'] },
+            final: { titulo:'¡Casi listo!', subtitulo:'Completa tus datos para finalizar', nome:'Tu nombre', tel:'Tu WhatsApp (con código de área)', cta:'Enviar por WhatsApp' },
+            prev:'Volver', de:'de',
+            msgIntro:'¡Hola! Completé el quiz en su sitio web:\n\n',
+            msgLabels:['Preocupación de piel','Tratamientos anteriores','Cómo me encontré']
+          }
+        },
+        footer: { direitos:'© 2026 Thayná Oliveira. Todos los derechos reservados.' },
+        whatsapp: { tooltip:'Háblanos por WhatsApp', msg:'Hola, llegué por su sitio web y me gustaría agendar una cita' }
+      }
+    };
+
+    const WA_NUMBER = '5511988182859';
+    const waLink = (msg) => `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
+    const MAPS_DIR = 'https://www.google.com/maps/dir/?api=1&destination=Av.+dos+Autonomistas,+896+-+Vila+Yara,+Osasco+-+SP,+06020-010';
+
+    /* ===== Hooks ===== */
+    function useLang() {
+      const [lang, setLang] = React.useState(() => localStorage.getItem('lang') || 'pt');
+      const changeLang = (code) => {
+        setLang(code);
+        localStorage.setItem('lang', code);
+        document.documentElement.lang = code === 'pt' ? 'pt-BR' : code;
+      };
+      return [lang, changeLang];
+    }
+
+    function useScrolled(threshold = 60) {
+      const [scrolled, setScrolled] = React.useState(false);
+      React.useEffect(() => {
+        const handler = () => setScrolled(window.scrollY > threshold);
+        window.addEventListener('scroll', handler, { passive: true });
+        handler();
+        return () => window.removeEventListener('scroll', handler);
+      }, [threshold]);
+      return scrolled;
+    }
+
+    /* ===== Animated Section ===== */
+    function AnimatedSection({ children, className = '', as: Tag = 'div', ...props }) {
+      const ref = React.useRef(null);
+      const [visible, setVisible] = React.useState(false);
+      React.useEffect(() => {
+        const obs = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setVisible(true); obs.disconnect(); } }, { threshold: 0.1 });
+        if (ref.current) obs.observe(ref.current);
+        return () => obs.disconnect();
+      }, []);
+      return <Tag ref={ref} className={`fade-in ${visible ? 'visible' : ''} ${className}`} {...props}>{children}</Tag>;
+    }
+
+    /* ===== Icons (SVG) ===== */
+    const Icons = {
+      sparkle: () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg>,
+      face: () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>,
+      search: () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>,
+      shield: () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>,
+      heart: () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>,
+      award: () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>,
+      layers: () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>,
+      sliders: () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>,
+      mapPin: () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>,
+      phone: () => <svg viewBox="0 0 24 24" fill="currentColor" width="28" height="28"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.5.5 0 0 0 .612.616l4.526-1.472A11.956 11.956 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.24 0-4.326-.72-6.02-1.94l-.422-.312-2.685.873.897-2.63-.343-.443A9.963 9.963 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>,
+      instagram: () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>,
+      arrow: () => <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>,
+      menu: () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>,
+      close: () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>,
+    };
+
+    const servicoIcons = [Icons.sparkle, Icons.face, Icons.search, Icons.shield];
+    const difIcons = [Icons.heart, Icons.award, Icons.layers, Icons.sliders];
+
+    /* ===== Dark Mode Toggle ===== */
+    function DarkModeToggle() {
+      const [theme, setTheme] = React.useState(() => document.documentElement.getAttribute('data-theme') || 'light');
+      const toggle = () => {
+        const next = theme === 'light' ? 'dark' : 'light';
+        setTheme(next);
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('theme', next);
+      };
+      return (
+        <button onClick={toggle} aria-label={theme === 'light' ? 'Ativar modo escuro' : 'Ativar modo claro'}
+          style={{ background:'none', border:'none', cursor:'pointer', fontSize:'1.3rem', padding:'8px',
+            minWidth:'44px', minHeight:'44px', display:'flex', alignItems:'center', justifyContent:'center',
+            borderRadius:'50%', color:'var(--cor-texto)' }}>
+          {theme === 'light' ? '\u{1F319}' : '\u{2600}\u{FE0F}'}
+        </button>
+      );
+    }
+
+    /* ===== Lang Toggle ===== */
+    function LangToggle({ lang, onChange }) {
+      const langs = [
+        { code:'pt', label:'PT', aria:'Mudar para português' },
+        { code:'en', label:'EN', aria:'Switch to English' },
+        { code:'es', label:'ES', aria:'Cambiar a español' },
+      ];
+      return (
+        <div role="group" aria-label="Seletor de idioma" style={{ display:'flex', gap:'2px', alignItems:'center' }}>
+          {langs.map(({ code, label, aria }) => (
+            <button key={code} onClick={() => onChange(code)} aria-label={aria}
+              aria-current={lang === code ? 'true' : undefined}
+              style={{
+                background: lang === code ? 'var(--cor-primaria)' : 'transparent',
+                color: lang === code ? '#fff' : 'var(--cor-texto-sec)',
+                border: '1px solid', borderColor: lang === code ? 'var(--cor-primaria)' : 'var(--cor-borda)',
+                borderRadius:'4px', cursor:'pointer', fontSize:'0.7rem', fontWeight: lang === code ? '600' : '400',
+                padding:'4px 8px', minWidth:'44px', minHeight:'44px',
+                display:'flex', alignItems:'center', justifyContent:'center', letterSpacing:'0.05em',
+                transition:'background 0.2s ease, color 0.2s ease',
+              }}>
+              {label}
+            </button>
+          ))}
+        </div>
+      );
+    }
+
+    /* ===== Header ===== */
+    function Header({ t, lang, onLangChange }) {
+      const scrolled = useScrolled();
+      const [menuOpen, setMenuOpen] = React.useState(false);
+      const sections = ['sobre','servicos','diferenciais','depoimentos','faq','localizacao','contato'];
+      const scrollTo = (id) => { document.getElementById(id)?.scrollIntoView({ behavior:'smooth' }); setMenuOpen(false); };
+
+      return (
+        <>
+          <header className={`header ${scrolled ? 'scrolled' : ''}`}>
+            <div className="container header__inner">
+              <a href="#" className="header__logo" aria-label="Thayná Oliveira - Início">
+                <img src="assets/MU-Logo-tipografia.png" alt="Thayná Oliveira, Estética e Bem Estar" />
+              </a>
+              <nav className="header__nav">
+                {sections.map(s => (
+                  <a key={s} href={`#${s}`} onClick={(e) => { e.preventDefault(); scrollTo(s); }}>{t.nav[s]}</a>
+                ))}
+              </nav>
+              <div className="header__controls">
+                <LangToggle lang={lang} onChange={onLangChange} />
+                <DarkModeToggle />
+                <a href={waLink(t.whatsapp.msg)} target="_blank" rel="noopener noreferrer"
+                  className="btn-primary header__cta-desktop" style={{ padding:'10px 24px', fontSize:'14px' }}>
+                  {t.nav.cta}
+                </a>
+                <button className="header__menu-btn" onClick={() => setMenuOpen(true)} aria-label="Abrir menu">
+                  <Icons.menu />
+                </button>
+              </div>
+            </div>
+          </header>
+
+          <div className={`mobile-menu ${menuOpen ? 'open' : ''}`}>
+            <button className="mobile-menu__close" onClick={() => setMenuOpen(false)} aria-label="Fechar menu">
+              <Icons.close />
+            </button>
+            {sections.map(s => (
+              <a key={s} href={`#${s}`} onClick={(e) => { e.preventDefault(); scrollTo(s); }}>{t.nav[s]}</a>
+            ))}
+            <a href={waLink(t.whatsapp.msg)} target="_blank" rel="noopener noreferrer" className="btn-primary">
+              {t.nav.cta}
+            </a>
+          </div>
+        </>
+      );
+    }
+
+    /* ===== Hero ===== */
+    function Hero({ t }) {
+      return (
+        <section className="hero" id="hero">
+          <div className="hero__bg-img" aria-hidden="true" />
+          <div className="container">
+            <AnimatedSection className="hero__content">
+              <span className="hero__badge">{t.hero.badge}</span>
+              <h1 className="hero__title">{t.hero.titulo}</h1>
+              <p className="hero__subtitle">{t.hero.subtitulo}</p>
+              <div className="hero__ctas">
+                <a href={waLink(t.whatsapp.msg)} target="_blank" rel="noopener noreferrer" className="btn-primary">
+                  {t.hero.cta}
+                </a>
+                <a href={waLink(t.whatsapp.msg)} target="_blank" rel="noopener noreferrer" className="btn-secondary">
+                  {t.hero.ctaSec}
+                </a>
+              </div>
+              <div className="hero__location">
+                <span style={{ width:'20px', height:'20px', display:'inline-flex', flexShrink:0 }}><Icons.mapPin /></span>
+                <span>{t.hero.local}</span>
+              </div>
+            </AnimatedSection>
+          </div>
+        </section>
+      );
+    }
+
+    /* ===== Sobre ===== */
+    function Sobre({ t }) {
+      const scrollTo = (id) => document.getElementById(id)?.scrollIntoView({ behavior:'smooth' });
+      return (
+        <section className="section section--alt" id="sobre">
+          <div className="container">
+            <AnimatedSection>
+              <div className="sobre__grid">
+                <div className="sobre__image">
+                  <img src="assets/MU-foto-thayna.jpg" alt="Thayná Oliveira, Especialista em Cosmética e Corneobiologia" loading="lazy" />
+                </div>
+                <div className="sobre__text">
+                  <p className="section__subtitle">{t.sobre.sub}</p>
+                  <h2 className="section__title" style={{ marginBottom:'24px' }}>{t.sobre.titulo}</h2>
+                  {t.sobre.texto.map((p, i) => <p key={i}>{p}</p>)}
+                  <a href="#servicos" onClick={(e) => { e.preventDefault(); scrollTo('servicos'); }}
+                    className="btn-secondary" style={{ marginTop:'24px' }}>
+                    {t.sobre.cta} <Icons.arrow />
+                  </a>
+                </div>
+              </div>
+            </AnimatedSection>
+          </div>
+        </section>
+      );
+    }
+
+    /* ===== Serviços ===== */
+    function Servicos({ t }) {
+      return (
+        <section className="section" id="servicos">
+          <div className="container">
+            <AnimatedSection style={{ textAlign:'center', marginBottom:'48px' }}>
+              <p className="section__subtitle">{t.servicos.sub}</p>
+              <h2 className="section__title" style={{ marginBottom:'0' }}>{t.servicos.titulo}</h2>
+            </AnimatedSection>
+            <div className="servicos__grid">
+              {t.servicos.itens.map((item, i) => {
+                const Icon = servicoIcons[i];
+                return (
+                  <AnimatedSection key={i} className="servico-card" style={{ transitionDelay:`${i * 0.1}s` }}>
+                    <div className="servico-card__icon"><Icon /></div>
+                    <h3 className="servico-card__title">{item.nome}</h3>
+                    <p className="servico-card__text">{item.desc}</p>
+                    <a href={waLink(t.whatsapp.msg)} target="_blank" rel="noopener noreferrer" className="servico-card__cta">
+                      {t.servicos.cta} <Icons.arrow />
+                    </a>
+                  </AnimatedSection>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    /* ===== Diferenciais ===== */
+    function Diferenciais({ t }) {
+      return (
+        <section className="section section--alt" id="diferenciais">
+          <div className="container">
+            <AnimatedSection style={{ textAlign:'center', marginBottom:'48px' }}>
+              <p className="section__subtitle">{t.diferenciais.sub}</p>
+              <h2 className="section__title" style={{ marginBottom:'0' }}>{t.diferenciais.titulo}</h2>
+            </AnimatedSection>
+            <div className="diferenciais__grid">
+              {t.diferenciais.itens.map((item, i) => {
+                const Icon = difIcons[i];
+                return (
+                  <AnimatedSection key={i} className="diferencial" style={{ transitionDelay:`${i * 0.1}s` }}>
+                    <div className="diferencial__icon"><Icon /></div>
+                    <h3 className="diferencial__title">{item.nome}</h3>
+                    <p className="diferencial__text">{item.desc}</p>
+                  </AnimatedSection>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    /* ===== Depoimentos ===== */
+    function Depoimentos({ t }) {
+      const [active, setActive] = React.useState(0);
+      const items = t.depoimentos.itens;
+      const timerRef = React.useRef(null);
+
+      React.useEffect(() => {
+        timerRef.current = setInterval(() => setActive(p => (p + 1) % items.length), 5000);
+        return () => clearInterval(timerRef.current);
+      }, [items.length]);
+
+      const goTo = (idx) => {
+        setActive(idx);
+        clearInterval(timerRef.current);
+        timerRef.current = setInterval(() => setActive(p => (p + 1) % items.length), 5000);
+      };
+
+      return (
+        <section className="section" id="depoimentos">
+          <div className="container">
+            <AnimatedSection style={{ textAlign:'center', marginBottom:'48px' }}>
+              <p className="section__subtitle">{t.depoimentos.sub}</p>
+              <h2 className="section__title" style={{ marginBottom:'0' }}>{t.depoimentos.titulo}</h2>
+            </AnimatedSection>
+            <AnimatedSection>
+              <div className="depoimentos__carousel">
+                {items.map((dep, i) => (
+                  <div key={i} className={`depoimento ${i === active ? 'active' : ''}`}>
+                    <div className="depoimento__quote">{'“'}</div>
+                    <p className="depoimento__text">{dep.texto}</p>
+                    <p className="depoimento__autor">{dep.autor}</p>
+                    {t.depoimentos.nota && <p className="depoimento__nota">{t.depoimentos.nota}</p>}
+                  </div>
+                ))}
+                <div className="depoimentos__dots">
+                  {items.map((_, i) => (
+                    <button key={i} className={`depoimentos__dot ${i === active ? 'active' : ''}`}
+                      onClick={() => goTo(i)} aria-label={`Depoimento ${i + 1}`} />
+                  ))}
+                </div>
+              </div>
+            </AnimatedSection>
+          </div>
+        </section>
+      );
+    }
+
+    /* ===== FAQ ===== */
+    function FAQ({ t }) {
+      const [openIdx, setOpenIdx] = React.useState(null);
+      const toggle = (i) => setOpenIdx(openIdx === i ? null : i);
+      return (
+        <section className="section section--alt" id="faq">
+          <div className="container">
+            <AnimatedSection style={{ textAlign:'center', marginBottom:'48px' }}>
+              <p className="section__subtitle">{t.faq.sub}</p>
+              <h2 className="section__title" style={{ marginBottom:'0' }}>{t.faq.titulo}</h2>
+            </AnimatedSection>
+            <AnimatedSection>
+              <div className="faq__list">
+                {t.faq.itens.map((item, i) => (
+                  <div key={i} className="faq__item">
+                    <button className="faq__question" onClick={() => toggle(i)} aria-expanded={openIdx === i}>
+                      <span>{item.p}</span>
+                      <span className={`faq__icon ${openIdx === i ? 'open' : ''}`}>+</span>
+                    </button>
+                    <div className={`faq__answer ${openIdx === i ? 'open' : ''}`}>
+                      <p>{item.r}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </AnimatedSection>
+          </div>
+        </section>
+      );
+    }
+
+    /* ===== Localização ===== */
+    function Localizacao({ t }) {
+      return (
+        <section className="section" id="localizacao">
+          <div className="container">
+            <AnimatedSection style={{ textAlign:'center', marginBottom:'48px' }}>
+              <p className="section__subtitle">{t.localizacao.sub}</p>
+              <h2 className="section__title" style={{ marginBottom:'0' }}>{t.localizacao.titulo}</h2>
+            </AnimatedSection>
+            <AnimatedSection>
+              <div className="localizacao__grid">
+                <div className="localizacao__map">
+                  <iframe
+                    src="https://maps.google.com/maps?q=Av.+dos+Autonomistas,+896+-+Vila+Yara,+Osasco+-+SP,+06020-010&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                    allowFullScreen loading="lazy" referrerPolicy="no-referrer-when-downgrade"
+                    title="Localização Thayná Oliveira">
+                  </iframe>
+                </div>
+                <div className="localizacao__info">
+                  <div className="localizacao__endereco">
+                    <h3 style={{ display:'flex', alignItems:'center', gap:'8px' }}>
+                      <span style={{ color:'var(--cor-primaria)', width:'24px', height:'24px', display:'inline-flex', flexShrink:0 }}><Icons.mapPin /></span>
+                      {t.localizacao.endereco[0]}
+                    </h3>
+                    {t.localizacao.endereco.slice(1).map((line, i) => <p key={i}>{line}</p>)}
+                  </div>
+                  <div className="localizacao__horarios">
+                    <h4>{t.localizacao.horTitulo}</h4>
+                    {t.localizacao.horarios.map((h, i) => (
+                      <div key={i} className={`localizacao__horario-item ${h.hora === 'Fechado' || h.hora === 'Closed' || h.hora === 'Cerrado' ? 'fechado' : ''}`}>
+                        <span className="localizacao__horario-dia">{h.dia}</span>
+                        <span className="localizacao__horario-hora">{h.hora}</span>
+                      </div>
+                    ))}
+                  </div>
+                  <a href={MAPS_DIR} target="_blank" rel="noopener noreferrer" className="btn-primary">
+                    {t.localizacao.cta}
+                  </a>
+                </div>
+              </div>
+            </AnimatedSection>
+          </div>
+        </section>
+      );
+    }
+
+    /* ===== Contato (Quiz) ===== */
+    function Contato({ t }) {
+      const [step, setStep] = React.useState(0);
+      const [answers, setAnswers] = React.useState(['', '', '']);
+      const [nome, setNome] = React.useState('');
+      const [tel, setTel] = React.useState('');
+      const q = t.contato.quiz;
+      const steps = [q.step1, q.step2, q.step3];
+      const totalSteps = 4;
+
+      const select = (opt) => {
+        const next = [...answers];
+        next[step] = opt;
+        setAnswers(next);
+        setTimeout(() => setStep(step + 1), 280);
+      };
+
+      const handleSubmit = (e) => {
+        e.preventDefault();
+        const lines = q.msgLabels.map((label, i) => `${label}: ${answers[i]}`).join('\n');
+        const msg = `${q.msgIntro}${lines}\n\nNome: ${nome}\nWhatsApp: ${tel}`;
+        window.open(waLink(msg), '_blank');
+      };
+
+      return (
+        <section className="section section--alt" id="contato">
+          <div className="container">
+            <AnimatedSection style={{ textAlign:'center', marginBottom:'48px' }}>
+              <p className="section__subtitle">{t.contato.sub}</p>
+              <h2 className="section__title" style={{ marginBottom:'0' }}>{t.contato.titulo}</h2>
+            </AnimatedSection>
+            <AnimatedSection>
+              <div className="quiz__container">
+                <div className="quiz__card">
+                  <div className="quiz__progress">
+                    {Array.from({ length: totalSteps }).map((_, i) => (
+                      <div key={i} className={`quiz__progress-bar ${i <= step ? 'active' : ''}`} />
+                    ))}
+                  </div>
+
+                  {step < 3 ? (
+                    <>
+                      <h3 className="quiz__question">{steps[step].q}</h3>
+                      <div className="quiz__options">
+                        {steps[step].opts.map((opt, i) => (
+                          <button key={i}
+                            className={`quiz__option ${answers[step] === opt ? 'selected' : ''}`}
+                            onClick={() => select(opt)}>
+                            {opt}
+                          </button>
+                        ))}
+                      </div>
+                      <div className="quiz__nav">
+                        {step > 0
+                          ? <button onClick={() => setStep(step - 1)} className="btn-secondary"
+                              style={{ padding:'10px 20px', fontSize:'14px' }}>{q.prev}</button>
+                          : <div />}
+                        <span className="quiz__step-count">{step + 1} {q.de} {totalSteps}</span>
+                      </div>
+                    </>
+                  ) : (
+                    <form onSubmit={handleSubmit}>
+                      <h3 className="quiz__final-title">{q.final.titulo}</h3>
+                      <p className="quiz__final-subtitle">{q.final.subtitulo}</p>
+                      <div className="quiz__form-group">
+                        <label htmlFor="quiz-nome">{q.final.nome}</label>
+                        <input type="text" id="quiz-nome" value={nome}
+                          onChange={e => setNome(e.target.value)} required placeholder={q.final.nome} />
+                      </div>
+                      <div className="quiz__form-group">
+                        <label htmlFor="quiz-tel">{q.final.tel}</label>
+                        <input type="tel" id="quiz-tel" value={tel}
+                          onChange={e => setTel(e.target.value)} required placeholder="(11) 99999-9999" />
+                      </div>
+                      <button type="submit" className="btn-primary"
+                        style={{ width:'100%', background:'#25D366', boxShadow:'0 10px 30px rgba(37,211,102,0.25)', marginTop:'8px' }}>
+                        {q.final.cta}
+                      </button>
+                      <div className="quiz__nav">
+                        <button type="button" onClick={() => setStep(2)} className="btn-secondary"
+                          style={{ padding:'10px 20px', fontSize:'14px' }}>{q.prev}</button>
+                        <span className="quiz__step-count">4 {q.de} {totalSteps}</span>
+                      </div>
+                    </form>
+                  )}
+                </div>
+              </div>
+            </AnimatedSection>
+          </div>
+        </section>
+      );
+    }
+
+    /* ===== Footer ===== */
+    function FooterSection({ t, lang }) {
+      const navKeys = ['sobre','servicos','diferenciais','faq','contato'];
+      const scrollTo = (id) => document.getElementById(id)?.scrollIntoView({ behavior:'smooth' });
+      return (
+        <footer className="footer">
+          <div className="container">
+            <div className="footer__inner">
+              <div className="footer__brand">
+                <img src="assets/MU-Logo-tipografia.png" alt="Thayná Oliveira" />
+                <p>Estética e Bem Estar</p>
+              </div>
+              <div className="footer__links">
+                <h4>Links</h4>
+                <ul>
+                  {navKeys.map(s => (
+                    <li key={s}>
+                      <a href={`#${s}`} onClick={(e) => { e.preventDefault(); scrollTo(s); }}>{t.nav[s]}</a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="footer__social">
+                <h4>Social</h4>
+                <a href="https://www.instagram.com/thaynaoliveiraestetica/" target="_blank" rel="noopener noreferrer">
+                  <span style={{ width:'20px', height:'20px', display:'inline-flex' }}><Icons.instagram /></span>
+                  @thaynaoliveiraestetica
+                </a>
+              </div>
+            </div>
+            <div className="footer__bottom">
+              <p>{t.footer.direitos}</p>
+            </div>
+          </div>
+        </footer>
+      );
+    }
+
+    /* ===== WhatsApp Float ===== */
+    function WhatsAppFloat({ t }) {
+      return (
+        <a href={waLink(t.whatsapp.msg)} target="_blank" rel="noopener noreferrer"
+          className="whatsapp-float" aria-label={t.whatsapp.tooltip} title={t.whatsapp.tooltip}>
+          <svg viewBox="0 0 24 24" fill="#fff" width="32" height="32">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.263.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374A9.86 9.86 0 0 1 2.07 12.07C2.07 6.54 6.54 2.07 12.07 2.07c2.67 0 5.18 1.04 7.07 2.929a9.93 9.93 0 0 1 2.93 7.072c-.004 5.53-4.502 10.03-10.02 10.03m8.52-18.533A11.9 11.9 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.946L.057 24l6.305-1.654a11.88 11.88 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.82 11.82 0 0 0-3.48-8.413"/>
+          </svg>
+        </a>
+      );
+    }
+
+    /* ===== App ===== */
+    function App() {
+      const [lang, changeLang] = useLang();
+      const t = i18n[lang];
+
+      return (
+        <>
+          <Header t={t} lang={lang} onLangChange={changeLang} />
+          <main>
+            <Hero t={t} />
+            <Sobre t={t} />
+            <Servicos t={t} />
+            <Diferenciais t={t} />
+            <Depoimentos t={t} />
+            <FAQ t={t} />
+            <Localizacao t={t} />
+            <Contato t={t} />
+          </main>
+          <FooterSection t={t} lang={lang} />
+          <WhatsAppFloat t={t} />
+        </>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+  </script>
+  <script>
+    (function(){
+      var src = document.getElementById('app-source').textContent;
+      var code = Babel.transform(src, { presets: [['react', { runtime: 'classic' }]] }).code;
+      (new Function(code))();
+    })();
+  </script>
+</body>
+</html>
